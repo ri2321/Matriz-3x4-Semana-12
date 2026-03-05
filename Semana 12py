@@ -1,0 +1,24 @@
+# Crear matriz 3x4 inicializada en 0 (todos los asientos libres)
+asientos = [[0 for j in range(4)] for i in range(3)]
+
+# Pedir datos al usuario
+f = int(input("Ingrese fila (0 a 2): "))
+c = int(input("Ingrese columna (0 a 3): "))
+
+# Validar que esté dentro del rango
+if 0 <= f <= 2 and 0 <= c <= 3:
+    # Verificar si el asiento ya está reservado
+    if asientos[f][c] == 0:
+        asientos[f][c] = 1
+        print("Asiento reservado correctamente.")
+    else:
+        print("Ese asiento ya está reservado.")
+else:
+    print("Fila o columna fuera de rango.")
+
+# Mostrar estado de la sala
+print("\nEstado de la sala:")
+for i in range(3):
+    for j in range(4):
+        print(asientos[i][j], end=" ")
+    print()
